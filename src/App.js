@@ -1,24 +1,24 @@
-import logo from './logo.svg';
-import './App.css';
+import React from "react";
+import { BrowserRouter, Routes, Route, Link } from "react-router-dom";
+import StudentCheckin from "./screens/StudentCheckin";
+import FocusMode from "./screens/FocusMode";
+import RemedialTask from "./screens/RemedialTask";
+import "./App.css";
 
 function App() {
   return (
-    <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
-    </div>
+    <BrowserRouter>
+      <nav>
+        <Link to="/">Check-in</Link>
+        <Link to="/focus">Focus Mode</Link>
+        <Link to="/remedial">Remedial</Link>
+      </nav>
+      <Routes>
+        <Route path="/" element={<StudentCheckin />} />
+        <Route path="/focus" element={<FocusMode />} />
+        <Route path="/remedial" element={<RemedialTask />} />
+      </Routes>
+    </BrowserRouter>
   );
 }
 
